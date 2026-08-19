@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporte de Resultados Lendera - Mayo 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="min-h-screen bg-neutral-50 text-neutral-900 font-sans selection:bg-red-200">
+  <!-- Header -->
+  <header class="bg-white border-b border-neutral-200 sticky top-0 z-10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+      <img src="https://raw.githubusercontent.com/ulises-creator/Lendera/main/Logo%20Lendera%20Crowdlending-02_2.png" alt="Lendera Logo" class="h-8 sm:h-10 object-contain">
+      <div class="flex items-center gap-3 sm:gap-4">
+        <span class="text-sm sm:text-base text-neutral-600 font-medium font-sans">Reporte de Resultados</span>
+        <img src="https://raw.githubusercontent.com/ulises-creator/wespeak/main/Recurso%204%404x.png" alt="We Speak Logo" class="h-6 sm:h-8 object-contain">
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+    <!-- Title Section -->
+    <section class="text-center space-y-4 py-8">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-neutral-900 tracking-tight">
+        Reporte de Resultados <span class="text-red-600">Lendera</span>
+      </h1>
+      <p class="text-neutral-500 max-w-3xl mx-auto text-lg md:text-xl">
+        Análisis de rendimiento en redes sociales Mayo 2026
+      </p>
+    </section>
+
+    <!-- Global KPIs -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-neutral-100 flex flex-col">
+        <span class="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-2">Total Vistas (Mayo)</span>
+        <span class="text-4xl font-extrabold text-neutral-900">6,741</span>
+        <span class="text-sm text-green-600 font-medium mt-2 flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+          +19% vs Abril
+        </span>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-neutral-100 flex flex-col">
+        <span class="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-2">Interacciones Totales</span>
+        <span class="text-4xl font-extrabold text-red-600">123</span>
+        <span class="text-sm text-green-600 font-medium mt-2 flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+          +44% vs Abril
+        </span>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-neutral-100 flex flex-col">
+        <span class="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-2">Publicaciones IG</span>
+        <span class="text-4xl font-extrabold text-neutral-900">9</span>
+        <span class="text-sm text-neutral-500 mt-2">Canal Educativo / Nicho</span>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-neutral-100 flex flex-col items-start">
+        <span class="text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-2">Publicaciones TikTok</span>
+        <span class="text-4xl font-extrabold text-neutral-900">3</span>
+        <span class="text-sm text-neutral-500 mt-2">Motor de Alcance Masivo</span>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Pie Chart -->
+      <div class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-neutral-100 col-span-1">
+        <div class="space-y-2 mb-6">
+          <h3 class="text-xl font-bold text-neutral-900 flex items-center gap-2">
+            <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+            Alcance por Plataforma (Mayo)
+          </h3>
+        </div>
+        <div class="h-64 w-full relative">
+          <canvas id="pieChart"></canvas>
+        </div>
+        <p class="text-sm text-neutral-500 text-center mt-4">
+          <strong>TikTok</strong> domina el alcance con menos publicaciones (3 vs 9).
+        </p>
+      </div>
+
+      <!-- Top 3 -->
+      <div class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-neutral-100 col-span-1 lg:col-span-2">
+        <div class="space-y-2 mb-6">
+          <h3 class="text-2xl font-bold text-neutral-900 flex items-center gap-3">
+            <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg>
+            Top 3 Contenidos del Mes
+          </h3>
+          <p class="text-neutral-500">Las publicaciones más exitosas y los insights que generaron.</p>
+        </div>
+        
+        <div class="space-y-6">
+          <!-- Item 1 -->
+          <div class="flex flex-col md:flex-row gap-6 p-6 rounded-2xl border border-neutral-100 bg-neutral-50 hover:bg-neutral-100 transition-colors">
+            <div class="flex-1 space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full bg-red-100 text-red-700 font-bold text-lg shadow-sm">#1</div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full text-white bg-black">TikTok</span>
+                  <span class="text-xs font-medium bg-white border border-neutral-200 px-2.5 py-1 rounded-full text-neutral-600 shadow-sm">Carrusel / Video</span>
+                  <span class="text-xs text-neutral-500 font-medium">27 de mayo 2026</span>
+                </div>
+              </div>
+              <div class="pt-2">
+                <h4 class="text-lg font-bold text-neutral-900 leading-tight mb-2">Si eres así de old, ya tendrías que estar invirtiendo.</h4>
+                <div class="bg-white p-3 rounded-xl border border-neutral-200 shadow-sm">
+                  <p class="text-sm text-neutral-600 italic">"Genera retención por tendencia, pero requiere de un Call-to-Action más potente."</p>
+                </div>
+              </div>
+            </div>
+            <div class="md:w-[325px] flex-shrink-0 flex items-center justify-center bg-white rounded-xl overflow-hidden border border-neutral-200 shadow-sm p-4">
+              <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@lenderamx/video/7644722095011794184" data-video-id="7644722095011794184" style="max-width:325px; min-width:325px;"> <section> </section> </blockquote> <script async src="https://www.tiktok.com/embed.js"></script>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="flex flex-col md:flex-row gap-6 p-6 rounded-2xl border border-neutral-100 bg-neutral-50 hover:bg-neutral-100 transition-colors">
+            <div class="flex-1 space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full bg-red-100 text-red-700 font-bold text-lg shadow-sm">#2</div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full text-white bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]">Instagram</span>
+                  <span class="text-xs font-medium bg-white border border-neutral-200 px-2.5 py-1 rounded-full text-neutral-600 shadow-sm">Video</span>
+                  <span class="text-xs text-neutral-500 font-medium">10 de mayo 2026</span>
+                </div>
+              </div>
+              <div class="pt-2">
+                <h4 class="text-lg font-bold text-neutral-900 leading-tight mb-2">Trabaja por pasión, no para sobrevivir</h4>
+                <div class="bg-white p-3 rounded-xl border border-neutral-200 shadow-sm">
+                  <p class="text-sm text-neutral-600 italic">"El contenido aspiracional y motivacional conectó excelentemente con la audiencia."</p>
+                </div>
+              </div>
+            </div>
+            <div class="md:w-[325px] flex-shrink-0 flex items-center justify-center bg-white rounded-xl overflow-hidden border border-neutral-200 shadow-sm">
+              <iframe src="https://www.instagram.com/p/DYQghUZD1xp/embed" width="325" height="400" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="flex flex-col md:flex-row gap-6 p-6 rounded-2xl border border-neutral-100 bg-neutral-50 hover:bg-neutral-100 transition-colors">
+            <div class="flex-1 space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full bg-red-100 text-red-700 font-bold text-lg shadow-sm">#3</div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full text-white bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]">Instagram</span>
+                  <span class="text-xs font-medium bg-white border border-neutral-200 px-2.5 py-1 rounded-full text-neutral-600 shadow-sm">Video</span>
+                  <span class="text-xs text-neutral-500 font-medium">18 de mayo 2026</span>
+                </div>
+              </div>
+              <div class="pt-2">
+                <h4 class="text-lg font-bold text-neutral-900 leading-tight mb-2">¿De cuántas oportunidades te has perdido por dejarlo para después?</h4>
+                <div class="bg-white p-3 rounded-xl border border-neutral-200 shadow-sm">
+                  <p class="text-sm text-neutral-600 italic">"Alto alcance inicial, usar el FOMO es efectivo para captar atención."</p>
+                </div>
+              </div>
+            </div>
+            <div class="md:w-[325px] flex-shrink-0 flex items-center justify-center bg-white rounded-xl overflow-hidden border border-neutral-200 shadow-sm">
+              <iframe src="https://www.instagram.com/p/DYfor9IAUsh/embed" width="325" height="400" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparativa -->
+    <section class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-neutral-100 space-y-8">
+      <div class="space-y-2">
+        <h2 class="text-2xl font-bold text-neutral-900 flex items-center gap-3">
+          <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+          Comparativa Histórica (Febrero - Mayo)
+        </h2>
+        <p class="text-neutral-500">Evolución en la adquisición y respuesta de la audiencia a lo largo del tiempo.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div class="space-y-4">
+          <h3 class="text-sm uppercase tracking-wider font-semibold text-neutral-400">Visualizaciones (IG vs TikTok)</h3>
+          <div class="h-72 w-full relative">
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <h3 class="text-sm uppercase tracking-wider font-semibold text-neutral-400">Crecimiento de Interacciones</h3>
+          <div class="h-72 w-full relative">
+            <canvas id="lineChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estrategia -->
+    <section class="space-y-6">
+      <div class="flex items-center gap-3">
+        <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+        <h2 class="text-2xl font-bold text-neutral-900">Recomendaciones Estratégicas & Accionables</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-6 rounded-2xl border-t-4 border-red-600 shadow-sm border-x border-b border-neutral-100 flex flex-col gap-3">
+          <h4 class="font-bold text-neutral-900 leading-tight">Cultura Pop en TikTok</h4>
+          <p class="text-sm text-neutral-600">Los trends y la nostalgia detonan shares masivos. Seguir vinculando pop culture y finanzas.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border-t-4 border-red-600 shadow-sm border-x border-b border-neutral-100 flex flex-col gap-3">
+          <h4 class="font-bold text-neutral-900 leading-tight">Carruseles en IG</h4>
+          <p class="text-sm text-neutral-600">Formato clave para educar a detalle. Usarlos para desglosar conceptos y dirigir tráfico (Link in bio).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla -->
+    <section class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-neutral-100 space-y-6">
+      <div class="flex items-center gap-3 mb-2">
+        <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+        <h2 class="text-2xl font-bold text-neutral-900">Evolución de Contenido y Resultados</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[600px]">
+          <thead>
+            <tr class="bg-neutral-50 text-neutral-600 text-sm uppercase tracking-wider">
+              <th class="p-4 rounded-tl-xl font-semibold w-1/4">Periodo</th>
+              <th class="p-4 font-semibold w-2/5">Estrategia y Formatos</th>
+              <th class="p-4 rounded-tr-xl font-semibold w-auto">Impacto en Resultados</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-neutral-100 text-sm sm:text-base">
+            <tr class="hover:bg-neutral-50/50 transition-colors">
+              <td class="p-4 text-neutral-900 font-bold align-top bg-white">
+                Febrero - Abril
+                <div class="text-xs font-normal text-neutral-500 mt-1">Fase de Exploración</div>
+              </td>
+              <td class="p-4 text-neutral-600 align-top bg-white">
+                <ul class="space-y-2">
+                  <li class="flex gap-2"><span class="text-red-400">•</span> Imágenes estáticas y frases motivacionales (IG).</li>
+                  <li class="flex gap-2"><span class="text-red-400">•</span> Conceptos financieros teóricos ("¿Qué es ahorro?").</li>
+                  <li class="flex gap-2"><span class="text-red-400">•</span> Experimentación inicial y esporádica en TikTok.</li>
+                </ul>
+              </td>
+              <td class="p-4 text-neutral-600 align-top bg-white">
+                <ul class="space-y-2">
+                  <li class="flex gap-2"><span class="text-neutral-400">→</span> Alcance bajo/conservador (Prom. 80-150 vistas).</li>
+                  <li class="flex gap-2"><span class="text-neutral-400">→</span> Interacciones limitadas (~5-10 por post).</li>
+                  <li class="flex gap-2"><span class="text-neutral-400">→</span> Falta de llamadas a la acción (CTA) fuertes.</li>
+                </ul>
+              </td>
+            </tr>
+            <tr class="hover:bg-neutral-50/50 transition-colors">
+              <td class="p-4 text-neutral-900 font-bold align-top bg-red-50/10">
+                Mayo
+                <div class="text-xs font-normal text-red-600 mt-1">Fase de Viralidad y Retención</div>
+              </td>
+              <td class="p-4 text-neutral-600 align-top bg-red-50/10">
+                <ul class="space-y-2">
+                  <li class="flex gap-2"><span class="text-red-600 font-bold">•</span> <div><strong>Instagram:</strong> Formatos educativos detallados apuntando al "pain point" (Riesgos, Inflación).</div></li>
+                  <li class="flex gap-2"><span class="text-red-600 font-bold">•</span> <div><strong>TikTok (Pop Culture):</strong> Integración de trends y nostalgia.</div></li>
+                </ul>
+              </td>
+              <td class="p-4 text-neutral-600 align-top bg-red-50/10">
+                <ul class="space-y-2">
+                  <li class="flex gap-2"><span class="text-red-600 font-bold">✓</span> <div><strong>Crecimiento constante:</strong> +19% en vistas totales (6,741 vs 5,650).</div></li>
+                  <li class="flex gap-2"><span class="text-red-600 font-bold">✓</span> <div><strong>Mejora en engagement:</strong> +44% en interacciones totales vs mes anterior.</div></li>
+                  <li class="flex gap-2"><span class="text-red-600 font-bold">✓</span> <div><strong>Consideración (Tráfico):</strong> Los posts e insights generaron visitas directas al perfil de IG y shares continuos.</div></li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-neutral-200 mt-16 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-neutral-500">
+      <p>© 2026 We Speak Agency. Confidencial para Lendera.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Chart Configs
+    const pieCtx = document.getElementById('pieChart').getContext('2d');
+    new Chart(pieCtx, {
+      type: 'pie',
+      data: {
+        labels: ['Instagram', 'TikTok'],
+        datasets: [{
+          data: [1613, 5128],
+          backgroundColor: ['#f87171', '#000000'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Feb 26', 'Mar 26', 'Abr 26', 'May 26'],
+        datasets: [
+          {
+            label: 'Instagram Vistas',
+            data: [493, 1120, 1450, 1613],
+            backgroundColor: '#f87171',
+            borderRadius: 4
+          },
+          {
+            label: 'TikTok Vistas',
+            data: [0, 4528, 4200, 5128],
+            backgroundColor: '#000000',
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top', align: 'start' }
+        },
+        scales: {
+          y: { grid: { color: '#f5f5f5' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    const lineCtx = document.getElementById('lineChart').getContext('2d');
+    new Chart(lineCtx, {
+      type: 'line',
+      data: {
+        labels: ['Feb 26', 'Mar 26', 'Abr 26', 'May 26'],
+        datasets: [{
+          label: 'Interacciones',
+          data: [17, 106, 85, 123],
+          borderColor: '#dc2626',
+          backgroundColor: '#dc2626',
+          borderWidth: 3,
+          tension: 0.3,
+          pointRadius: 6,
+          pointBackgroundColor: '#dc2626'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top', align: 'start' }
+        },
+        scales: {
+          y: { grid: { color: '#f5f5f5' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
+
